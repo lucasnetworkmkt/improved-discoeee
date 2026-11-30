@@ -91,7 +91,7 @@ for (const carousel of document.querySelectorAll('[data-carousel]')) {
   slides.forEach(slide => slide.addEventListener('click', () => {
     if (moved) return
     const image = slide.querySelector('img')
-    fullImage.src = image.currentSrc || image.src
+    fullImage.src = image.dataset.fullSrc || image.currentSrc || image.src
     fullImage.alt = image.alt
     lightbox.showModal()
   }))
