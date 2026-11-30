@@ -1,0 +1,142 @@
+{
+  "origem": "https://sementinhadaf.vercel.app/",
+  "data": "2026-11-29",
+  "arquivos_originais": {
+    "index.html": {
+      "bytes": 21080,
+      "sha256": "e69e8d5fb5bfa36006f7503b25c70effbf2cb43ea335bd93c91c1bf09872ab52"
+    },
+    "style.css": {
+      "bytes": 10190,
+      "sha256": "cd0dda7cfe83af8c50de83f735f2693b018e4697b61b03a2f3b9d81a56743607"
+    },
+    "app.js": {
+      "bytes": 4529,
+      "sha256": "ca3385f59f99419c6d8bf10886d4d7db3a8a7bdf88a418ba553b1ab87c64887d"
+    },
+    "tracking.js": {
+      "bytes": 4693,
+      "sha256": "dcc3ab7da9c232ce0c2163475c6e625b2d95d9743ad112ddf66cd9effb3888cd"
+    },
+    "commerce.js": {
+      "bytes": 264,
+      "sha256": "18ee42e96284e9e51da558c8f3c670c0b58ee13402cb47156ad6225b4cdc8774"
+    },
+    "privacidade.html": {
+      "bytes": 1787,
+      "sha256": "2200716ec642612b0e66de0e7cd7ad9430d83fbcb8a2df7f27ba65bcb21dd62a"
+    },
+    "assets/1.webp": {
+      "bytes": 321318,
+      "sha256": "3cf5b00d8be10b68d591297a0537385f8767eac19ddc219ec3a6ba130949e436"
+    },
+    "assets/10.webp": {
+      "bytes": 212028,
+      "sha256": "8e4d9825f8fd3400093a5190e08e5e500f2045cc8220b7a2e53bdc3600fd3eda"
+    },
+    "assets/11.webp": {
+      "bytes": 187054,
+      "sha256": "4d3fe3acde3b71053148fbc4e7a23a235d8ead00de4f7e39464723de160ace10"
+    },
+    "assets/12.webp": {
+      "bytes": 198118,
+      "sha256": "b63d715798993382d0df7009f0de9345438ee04f905cd766936f4ec1759949d3"
+    },
+    "assets/13.webp": {
+      "bytes": 204698,
+      "sha256": "c619787ecdadf5202b24fe286a8c92401b8f5f706d1a15df387fa8122b165da9"
+    },
+    "assets/14.webp": {
+      "bytes": 178374,
+      "sha256": "da90a9b5f1f6360354e03682679586e52edd510c4821f23a5d1e64c1c132cd87"
+    },
+    "assets/15.webp": {
+      "bytes": 111376,
+      "sha256": "c338181388fae923bed0e41ce9ec875176a89a1b2aed08f9c5e30add4992be14"
+    },
+    "assets/16.webp": {
+      "bytes": 110946,
+      "sha256": "f864f5e88785e551586ddfe1cc4fcde420d2077b20a5c926fa91d3f6c339b1f2"
+    },
+    "assets/17.webp": {
+      "bytes": 123570,
+      "sha256": "5fcffa16a49794b2b9452b7dbbf1423fa0e40a38a91c68e8a1f7c6051af3c0b7"
+    },
+    "assets/18.webp": {
+      "bytes": 78898,
+      "sha256": "a84ff98af55d1d6d7f42c45bfbc33d63a0cf62a88cb6097d99d5cd613872da99"
+    },
+    "assets/19.webp": {
+      "bytes": 78002,
+      "sha256": "ad76e05d09add4355ffae964e922c3a053d6933b32a14350e890edc46918105f"
+    },
+    "assets/2.webp": {
+      "bytes": 285688,
+      "sha256": "a3fcd8d0b91a0a6b7d41dda11aec50e0f2692b1277298160b557e37c1cbb7987"
+    },
+    "assets/20.webp": {
+      "bytes": 187520,
+      "sha256": "00a129636d6f0fb2d1b8a3069422a2dc73b42eda25de613a009cba0c15a098aa"
+    },
+    "assets/21.webp": {
+      "bytes": 217784,
+      "sha256": "72195c88d1dcfb288878fffd971959c212d2e2e1b1c0ebc1cac28c62ca9aeb52"
+    },
+    "assets/22.webp": {
+      "bytes": 215190,
+      "sha256": "2dccfd5220087a21cda2882422705ad120ba69583d74cda6862f17e49f6470c1"
+    },
+    "assets/23.webp": {
+      "bytes": 214280,
+      "sha256": "205e96c43dc3e0c0477e481046967c3cff89464e51de0ef251bdd69945b0858d"
+    },
+    "assets/24.webp": {
+      "bytes": 210152,
+      "sha256": "ac061150bdec7900689c812c8cd7ab8683ae972e7b2b21c3bb3035e0dc30c6cd"
+    },
+    "assets/25.webp": {
+      "bytes": 209962,
+      "sha256": "22cf19c5970235e8e1af9eeda8e8e9c45f78ae14c2cbae0ac9454744cd771f56"
+    },
+    "assets/26.webp": {
+      "bytes": 267590,
+      "sha256": "4f9b9efa4fb5a192989723bea98f3b1f6b383ca2297bbd67fcfa0ed59daa510a"
+    },
+    "assets/3.webp": {
+      "bytes": 304832,
+      "sha256": "b8275b7bf7fad57c53f131c87b46aa925c66bb238b66e531ce0ab3dba34ce35a"
+    },
+    "assets/4.webp": {
+      "bytes": 359434,
+      "sha256": "e8a0c4fe8d041731f16c14b8512c69dd94b9bdc745a5122389dc4167affc880c"
+    },
+    "assets/5.webp": {
+      "bytes": 340008,
+      "sha256": "0ab4d6f332a378631fad7838d630565bc463713aefa42efeda36f894c17e3e1b"
+    },
+    "assets/6.webp": {
+      "bytes": 306312,
+      "sha256": "bdb6fd5e6e715fe57b4a7dc439aaf9799dfeeed6b678086b8c4c24a85994466b"
+    },
+    "assets/7.webp": {
+      "bytes": 365900,
+      "sha256": "0683f07d69c5b897867b254f3675e21486e4ec82410b0c9e388cd7c89dec16c2"
+    },
+    "assets/8.webp": {
+      "bytes": 312828,
+      "sha256": "93edfc67a80652ea23ca526dc115048951a99d86866388696325a34c2c781f52"
+    },
+    "assets/9.webp": {
+      "bytes": 204996,
+      "sha256": "0e34e2396f3279c01182f040d8b2f456bb1c3b274b5496ec5cd0aa2353cb72cb"
+    },
+    "assets/colecao-natal-poster.webp": {
+      "bytes": 31052,
+      "sha256": "354c861c0a403803cc310e0bc8d8cb50825f3e151b7d9cbaa9b4daa7255ca382"
+    },
+    "assets/colecao-natal.mp4": {
+      "bytes": 7075367,
+      "sha256": "787e422585ed1475091c464ebe45b41e2fc18143959b99dfaeac2a7348e2fd63"
+    }
+  }
+}

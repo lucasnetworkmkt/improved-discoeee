@@ -1,0 +1,120 @@
+const lightbox = document.querySelector('#lightbox')
+const fullImage = lightbox.querySelector('img')
+lightbox.querySelector('button').addEventListener('click', () => lightbox.close())
+lightbox.addEventListener('click', event => {
+  if (event.target === lightbox) lightbox.close()
+})
+
+for (const carousel of document.querySelectorAll('[data-carousel]')) {
+  const track = carousel.querySelector('.track')
+  const slides = [...track.querySelectorAll('.slide')]
+  const dotsContainer = carousel.querySelector('.dots')
+  const previous = carousel.querySelector('.prev')
+  const next = carousel.querySelector('.next')
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+  let drag
+  let moved = false
+
+  function positions() {
+    const max = track.scrollWidth - track.clientWidth
+    return [...new Set(slides.map(slide => Math.min(max, slide.offsetLeft - slides[0].offsetLeft)))]
+  }
+
+  function getIndex(stops) {
+    return stops.reduce((best, stop, index) =>
+      Math.abs(stop - track.scrollLeft) < Math.abs(stops[best] - track.scrollLeft) ? index : best, 0)
+  }
+
+  function move(index) {
+    const stops = positions()
+    track.scrollTo({
+      left: stops[Math.max(0, Math.min(index, stops.length - 1))],
+      behavior: reducedMotion.matches ? 'instant' : 'smooth'
+    })
+  }
+
+  function update() {
+    const stops = positions()
+    const current = getIndex(stops)
+    if (dotsContainer.childElementCount !== stops.length) {
+      dotsContainer.replaceChildren(...stops.map((stop, index) => {
+        const dot = document.createElement('button')
+        dot.className = 'dot'
+        dot.setAttribute('aria-label', `Ver posição ${index + 1}`)
+        dot.addEventListener('click', () => move(index))
+        return dot
+      }))
+    }
+    for (const [index, dot] of [...dotsContainer.children].entries()) {
+      dot.setAttribute('aria-current', String(index === current))
+    }
+    previous.setAttribute('aria-disabled', String(current === 0))
+    next.setAttribute('aria-disabled', String(current === stops.length - 1))
+  }
+
+  previous.addEventListener('click', () => move(getIndex(positions()) - 1))
+  next.addEventListener('click', () => move(getIndex(positions()) + 1))
+  track.addEventListener('scroll', update, { passive: true })
+  new ResizeObserver(update).observe(track)
+  update()
+
+  track.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+    event.preventDefault()
+    move(getIndex(positions()) + (event.key === 'ArrowRight' ? 1 : -1))
+  })
+  track.addEventListener('pointerdown', event => {
+    moved = false
+    if (event.pointerType !== 'mouse' || event.button !== 0) return
+    drag = { id: event.pointerId, x: event.clientX, left: track.scrollLeft }
+  })
+  track.addEventListener('pointermove', event => {
+    if (!drag || drag.id !== event.pointerId) return
+    const distance = event.clientX - drag.x
+    if (!moved && Math.abs(distance) < 6) return
+    if (!moved) track.setPointerCapture(event.pointerId)
+    moved = true
+    track.classList.add('dragging')
+    track.scrollLeft = drag.left - distance
+  })
+  function endDrag() {
+    if (!drag) return
+    drag = undefined
+    if (!moved) return
+    track.classList.remove('dragging')
+    move(getIndex(positions()))
+    setTimeout(() => { moved = false }, 0)
+  }
+  track.addEventListener('pointerup', endDrag)
+  track.addEventListener('pointercancel', endDrag)
+  track.addEventListener('pointerleave', () => { if (!moved) endDrag() })
+  slides.forEach(slide => slide.addEventListener('click', () => {
+    if (moved) return
+    const image = slide.querySelector('img')
+    fullImage.src = image.currentSrc || image.src
+    fullImage.alt = image.alt
+    lightbox.showModal()
+  }))
+}
+
+const sticky = document.querySelector('.sticky')
+const hero = document.querySelector('#inicio')
+const obscured = [document.querySelector('#faq'), ...document.querySelectorAll('.offer-section')]
+let scheduled = false
+function updateSticky() {
+  scheduled = false
+  const viewport = window.innerHeight
+  const obscuresActions = obscured.some(section => {
+    const bounds = section.getBoundingClientRect()
+    return bounds.bottom > 0 && bounds.top < viewport
+  })
+  sticky.hidden = hero.getBoundingClientRect().bottom > 0 || obscuresActions
+}
+function scheduleSticky() {
+  if (scheduled) return
+  scheduled = true
+  requestAnimationFrame(updateSticky)
+}
+window.addEventListener('scroll', scheduleSticky, { passive: true })
+window.addEventListener('resize', scheduleSticky)
+updateSticky()
