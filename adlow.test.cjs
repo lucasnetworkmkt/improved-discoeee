@@ -39,7 +39,7 @@ test('installs one main pixel and marks seven TSL sections in order', () => {
   assert.ok(html.includes('data-tmt-page="0a4cead690d04a81bec5ee5235c89e77"'));
   assert.deepEqual([...html.matchAll(/<section[^>]*data-tmt-page-block="([^"]+)"/g)].map(m => m[1]),
     ['hero','moldes','montagem','prova_social','bonus','oferta','proposito']);
-  assert.equal((html.match(/data-tmt-checkout /g) || []).length, 4);
+  assert.equal((html.match(/data-tmt-checkout /g) || []).length, 1);
 });
 
 test('checkout links remain usable if the AdLow SDK never loads', () => {

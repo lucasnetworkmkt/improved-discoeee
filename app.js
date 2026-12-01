@@ -141,3 +141,28 @@ function scheduleSticky() {
 window.addEventListener('scroll', scheduleSticky, { passive: true })
 window.addEventListener('resize', scheduleSticky)
 updateSticky()
+
+// Only the final offer CTA leaves the page; other CTAs guide the visitor to it.
+let offerScrollFrame
+for (const link of document.querySelectorAll('[data-scroll-offer]')) {
+  link.addEventListener('click', event => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    const offer = document.querySelector('#oferta')
+    if (!offer) return
+    event.preventDefault()
+    cancelAnimationFrame(offerScrollFrame)
+    const start = window.scrollY
+    const destination = start + offer.getBoundingClientRect().top
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const duration = reducedMotion ? 0 : 1600
+    const began = performance.now()
+    function step(now) {
+      const progress = duration ? Math.min(1, (now - began) / duration) : 1
+      const eased = progress < .5 ? 4 * progress ** 3 : 1 - (-2 * progress + 2) ** 3 / 2
+      window.scrollTo({ top: start + (destination - start) * eased, behavior: 'instant' })
+      if (progress < 1) offerScrollFrame = requestAnimationFrame(step)
+      else { offer.setAttribute('tabindex', '-1'); offer.focus({ preventScroll: true }) }
+    }
+    offerScrollFrame = requestAnimationFrame(step)
+  })
+}

@@ -16,13 +16,13 @@ test('keeps the exact headline, subheadline, bonus names, covers and original an
   for (const price of ['R$ 97,00','R$ 47,00','R$ 27,00','R$ 37,00','R$ 67,00','R$ 312,00']) assert.ok(html.includes(price));
 });
 
-test('has exactly three main direct checkout CTAs plus the fixed mobile CTA', () => {
+test('only the offer CTA opens checkout; other CTAs anchor to the offer', () => {
   const links = [...html.matchAll(/<a class="cta"[^>]+>/g)].map(m => m[0]);
   assert.equal(links.length, 4);
-  for (const link of links) {
-    assert.ok(link.includes('href="https://pay.lowify.com.br/checkout.php?product_id=Gz41NQ"'));
-    assert.ok(link.includes('data-tmt-checkout'));
-  }
+  const checkout = links.filter(link => link.includes('data-tmt-checkout'));
+  assert.equal(checkout.length, 1);
+  assert.ok(checkout[0].includes('data-checkout="oferta-principal"'));
+  assert.equal(links.filter(link => link.includes('href="#oferta"') && link.includes('data-scroll-offer')).length, 3);
   const hero = html.match(/<section class="hero".*?<\/section>/s)[0];
   assert.ok(hero.includes('R$ 10,00') && hero.includes('Total: R$ 10,99'));
   assert.match(html, /<a class="cta"[^>]*data-checkout="oferta-principal"[^>]*>.*?<\/a><div class="guarantee-inline">/s);
