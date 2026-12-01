@@ -1,4 +1,6 @@
-# TSL Sementinhas de Fé — revisão para validação
+# TSL Sementinhas de Fé — relatório da revisão
+
+> Atualização de escopo em 01/12/2026: após validar a branch separada, o usuário autorizou publicar a TSL na página original. A versão foi integrada à main; a avaliação e as medições abaixo registram a fase de validação. A versão anterior continua em comparacao.html.
 
 ## Preservação e escopo
 
@@ -60,4 +62,4 @@ O código original não fornece CNPJ/nome legal do fornecedor nem contato direto
 - `assets/mockup-tsl-original.png`, `assets/optimized/mockup-tsl-{640,1100}.webp`, `assets/optimized/mockup-tsl-{640,800,1100}.avif`: somente derivados do mockup fornecido, sem novas artes.
 - `README.md`, `tasks/plan.md`, `reports/performance.json`, `TSL_RELATORIO.md`: execução e evidências.
 
-Nenhuma alteração em `adlow.js`, `commerce.js`, fontes, imagens anteriores ou checkout. Não promover automaticamente para produção; validar a preview e comparar com a original antes de mudar o tráfego.
+Nenhuma alteração em `adlow.js`, `commerce.js`, fontes, imagens anteriores ou checkout. A promoção para produção foi autorizada explicitamente pelo usuário após a fase de validação. A página anterior continua disponível para comparação.

@@ -1,6 +1,6 @@
-# TSL visual — versão para validação
+# TSL visual — página principal
 
-Branch `codex/tsl-natal-visual`, base `b0b5af2`. Produção/main preservada.
+TSL desenvolvida em `codex/tsl-natal-visual`, base `b0b5af2`, e integrada à `main` após autorização explícita do usuário em 01/12/2026. O domínio principal recebe a TSL; a versão anterior permanece em `/comparacao.html`.
 
 Execute `iniciar.cmd` para a TSL em `/`. A página anterior está em `/comparacao.html`, com CSS e JavaScript próprios preservados. Veja `TSL_RELATORIO.md` para estrutura, testes, limites e lista de arquivos. Backup integral anterior: `../backup-antes-tsl-b0b5af2.zip` no workspace.
 
