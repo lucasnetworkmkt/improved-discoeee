@@ -33,11 +33,22 @@ test('ignores unexpanded templates and obvious personal values; honors GPC', () 
   assert.deepEqual(calls, [false]);
 });
 
-test('installs one main pixel and marks thirteen sibling sections in order', () => {
+test('installs one main pixel and marks seven TSL sections in order', () => {
   const html = readFileSync(`${__dirname}/index.html`, 'utf8');
   assert.equal((html.match(/data-tmt-pixel=/g) || []).length, 1);
   assert.ok(html.includes('data-tmt-page="0a4cead690d04a81bec5ee5235c89e77"'));
   assert.deepEqual([...html.matchAll(/<section[^>]*data-tmt-page-block="([^"]+)"/g)].map(m => m[1]),
-    ['hero','moldes','lembrancinhas','publico','historia','prova_social','bonus','oferta','garantia','acesso','montagem','faq','proposito']);
-  assert.equal((html.match(/data-tmt-checkout /g) || []).length, 2);
+    ['hero','moldes','montagem','prova_social','bonus','oferta','proposito']);
+  assert.equal((html.match(/data-tmt-checkout /g) || []).length, 4);
+});
+
+test('checkout links remain usable if the AdLow SDK never loads', () => {
+  const link = { href: 'https://pay.lowify.com.br/checkout.php?product_id=Gz41NQ' };
+  runInNewContext(readFileSync(`${__dirname}/adlow.js`, 'utf8'), {
+    URL, URLSearchParams, location: { search: '?utm_source=ig&tmt_ad=123' },
+    navigator: {}, document: { querySelectorAll: () => [link] },
+    window: { addEventListener() {} }
+  });
+  assert.equal(new URL(link.href).searchParams.get('product_id'), 'Gz41NQ');
+  assert.equal(new URL(link.href).searchParams.get('tmt_ad'), '123');
 });

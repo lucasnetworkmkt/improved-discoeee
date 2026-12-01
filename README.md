@@ -1,3 +1,15 @@
+# TSL visual — versão para validação
+
+Branch `codex/tsl-natal-visual`, base `b0b5af2`. Produção/main preservada.
+
+Execute `iniciar.cmd` para a TSL em `/`. A página anterior está em `/comparacao.html`, com CSS e JavaScript próprios preservados. Veja `TSL_RELATORIO.md` para estrutura, testes, limites e lista de arquivos. Backup integral anterior: `../backup-antes-tsl-b0b5af2.zip` no workspace.
+
+Testes: `node --test adlow.test.cjs media.test.cjs tsl.test.cjs`.
+
+Abaixo está o histórico da recuperação, anterior à reestruturação da TSL (as referências a 13 blocos e VSL descrevem a versão anterior):
+
+---
+
 # Sementinhas de Fé — site recuperado
 
 Recuperado em 29/11/2026 de https://sementinhadaf.vercel.app/ usando os próprios arquivos públicos da implantação.

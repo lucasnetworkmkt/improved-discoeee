@@ -1,0 +1,41 @@
+{
+  "method": "Lighthouse mobile default simulated Slow 4G/CPU; cold runs, one sample per reported variant; localhost served with Python HTTP server. Local vs local is the comparable pair; production is separate context. INP was not measured.",
+  "results": {
+    "original_production": {
+      "url": "https://sementinhasdafenatal.vercel.app/",
+      "fetchTime": "2026-12-01T17:55:54.294Z",
+      "lighthouseVersion": "13.6.0",
+      "score": 0.88,
+      "metrics": {
+        "largest-contentful-paint": 2336.2960000000003,
+        "cumulative-layout-shift": 0.1418255421509534,
+        "total-blocking-time": 239.00000000000023,
+        "speed-index": 2655.1300248276843
+      }
+    },
+    "original_local": {
+      "url": "http://127.0.0.1:4176/comparacao.html",
+      "fetchTime": "2026-12-01T18:00:48.307Z",
+      "lighthouseVersion": "13.6.0",
+      "score": 0.98,
+      "metrics": {
+        "largest-contentful-paint": 2349.7952,
+        "cumulative-layout-shift": 0,
+        "total-blocking-time": 50,
+        "speed-index": 2002.7355191355305
+      }
+    },
+    "tsl_local_final": {
+      "url": "http://127.0.0.1:4176/",
+      "fetchTime": "2026-12-01T18:04:20.437Z",
+      "lighthouseVersion": "13.6.0",
+      "score": 0.95,
+      "metrics": {
+        "largest-contentful-paint": 2710.878721471079,
+        "cumulative-layout-shift": 7.536921832898547e-05,
+        "total-blocking-time": 119,
+        "speed-index": 1387.425896596493
+      }
+    }
+  }
+}

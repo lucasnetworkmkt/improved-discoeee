@@ -1,3 +1,21 @@
+// Native lazy loading prefetches far below the viewport; keep galleries from competing with the hero.
+const deferredImages = document.querySelectorAll('img[data-src]')
+function loadImage(image) {
+  if (image.dataset.srcset) image.srcset = image.dataset.srcset
+  image.src = image.dataset.src
+  image.removeAttribute('data-src')
+  image.removeAttribute('data-srcset')
+}
+if ('IntersectionObserver' in window) {
+  const mediaObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) {
+      loadImage(entry.target)
+      mediaObserver.unobserve(entry.target)
+    }
+  }, { rootMargin: '160px' })
+  deferredImages.forEach(image => mediaObserver.observe(image))
+} else deferredImages.forEach(loadImage)
+
 const lightbox = document.querySelector('#lightbox')
 const fullImage = lightbox.querySelector('img')
 lightbox.querySelector('button').addEventListener('click', () => lightbox.close())
@@ -54,8 +72,13 @@ for (const carousel of document.querySelectorAll('[data-carousel]')) {
 
   previous.addEventListener('click', () => move(getIndex(positions()) - 1))
   next.addEventListener('click', () => move(getIndex(positions()) + 1))
-  track.addEventListener('scroll', update, { passive: true })
-  new ResizeObserver(update).observe(track)
+  let updateFrame
+  function queueUpdate() {
+    if (updateFrame) return
+    updateFrame = requestAnimationFrame(() => { updateFrame = null; update() })
+  }
+  track.addEventListener('scroll', queueUpdate, { passive: true })
+  new ResizeObserver(queueUpdate).observe(track)
   update()
 
   track.addEventListener('keydown', event => {
@@ -99,7 +122,7 @@ for (const carousel of document.querySelectorAll('[data-carousel]')) {
 
 const sticky = document.querySelector('.sticky')
 const hero = document.querySelector('#inicio')
-const obscured = [document.querySelector('#faq'), ...document.querySelectorAll('.offer-section')]
+const obscured = [...document.querySelectorAll('#faq, .offer-section, main .cta')]
 let scheduled = false
 function updateSticky() {
   scheduled = false
