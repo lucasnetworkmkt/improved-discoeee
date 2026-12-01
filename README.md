@@ -8,7 +8,7 @@ Execute `iniciar.cmd` nesta pasta e abra http://127.0.0.1:4174/. Requer Python. 
 
 ## Estado atual
 
-- Data promocional: 30/11/2026.
+- Data promocional: 01/12/2026.
 - Pixels diretos da Meta e da UTMify removidos. O Pixel principal AdLow está instalado uma única vez, com marketing desativado e analytics configurado via `TMTConversion.setAnalytics`, respeitando Global Privacy Control. Não foi adicionado banner de consentimento.
 - `index.html`: página, textos e botões de compra.
 - `style.css`: estilos responsivos.
